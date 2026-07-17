@@ -1,0 +1,398 @@
+DEVICE MANAGEMENT API – PROJEKTFAHRPLAN
+==========================================
+
+Projektname
+-----------
+device-management-api
+
+Ziel
+----
+Eine containerisierte ASP.NET-Core-REST-API zur Verwaltung technischer Geräte
+und Terminals. Die Anwendung verwendet SQL Server, Entity Framework Core,
+Docker Compose, OpenAPI/Swagger und automatisierte Tests.
+
+Geplante Architektur
+--------------------
+- ASP.NET Core Web API
+- C#
+- Entity Framework Core
+- SQL Server
+- Docker und Docker Compose
+- OpenAPI/Swagger
+- xUnit
+- GitHub
+
+Grundregel für jeden Arbeitsschritt
+----------------------------------
+1. Änderung lokal implementieren.
+2. Anwendung bzw. Tests lokal ausführen.
+3. Mit "git status" kontrollieren, welche Dateien geändert wurden.
+4. Nur zusammengehörige Änderungen committen.
+5. Commit mit aussagekräftiger Nachricht erstellen.
+6. Commit zu GitHub pushen.
+7. Erst danach mit dem nächsten Meilenstein beginnen.
+
+MEILENSTEIN 1 – Repository initialisieren
+=========================================
+
+Ziel:
+Eine saubere lokale Repository-Struktur mit Projektbeschreibung, Git-Ignore
+und diesem Projektfahrplan anlegen.
+
+Dateien:
+- README.md
+- PROJECT_ROADMAP.txt
+- .gitignore
+
+Prüfung:
+- "git status" zeigt nur die erwarteten Dateien.
+- Das Repository enthält noch keine generierten Binärdateien oder Passwörter.
+
+Commit:
+chore: initialize repository
+
+Push:
+git push -u origin main
+
+
+MEILENSTEIN 2 – .NET Solution und Web-API erzeugen
+==================================================
+
+Ziel:
+Eine .NET-Solution und ein ASP.NET-Core-Web-API-Projekt anlegen.
+
+Geplante Struktur:
+- DeviceManagement.sln
+- src/DeviceManagement.Api/
+- tests/
+
+Arbeitsschritte:
+- Solution erzeugen.
+- Web-API-Projekt unter src/ anlegen.
+- Projekt zur Solution hinzufügen.
+- Standardprojekt lokal starten.
+- Beispielcode nur entfernen, wenn die API weiterhin kompiliert.
+
+Prüfung:
+- "dotnet build" ist erfolgreich.
+- "dotnet run" startet die API.
+- OpenAPI-Dokument ist erreichbar.
+
+Commit:
+feat: add initial ASP.NET Core Web API
+
+Push:
+git push
+
+
+MEILENSTEIN 3 – Dockerfile für die API
+======================================
+
+Ziel:
+Die ASP.NET-Core-API in einem Linux-Container bauen und starten.
+
+Dateien:
+- Dockerfile
+- .dockerignore
+
+Arbeitsschritte:
+- Multi-Stage-Dockerfile erstellen.
+- Image bauen.
+- Container lokal starten.
+- Port der API nach außen veröffentlichen.
+
+Prüfung:
+- "docker build" ist erfolgreich.
+- Die API antwortet aus dem Container.
+
+Commit:
+build: containerize ASP.NET Core API
+
+Push:
+git push
+
+
+MEILENSTEIN 4 – SQL Server mit Docker Compose
+=============================================
+
+Ziel:
+API und SQL Server gemeinsam über Docker Compose starten.
+
+Dateien:
+- compose.yaml
+- .env.example
+
+Arbeitsschritte:
+- SQL-Server-Service hinzufügen.
+- Persistentes Volume definieren.
+- API-Service ergänzen.
+- Gemeinsames Docker-Netzwerk verwenden.
+- Passwort nur lokal in ".env" speichern.
+- ".env" in ".gitignore" aufnehmen.
+
+Prüfung:
+- "docker compose up --build" startet beide Services.
+- SQL-Server-Container bleibt stabil aktiv.
+- Keine echten Zugangsdaten befinden sich im Repository.
+
+Commit:
+build: add SQL Server development environment
+
+Push:
+git push
+
+
+MEILENSTEIN 5 – Domänenmodell Device
+====================================
+
+Ziel:
+Die erste fachliche Ressource "Device" definieren.
+
+Vorgesehene Eigenschaften:
+- Id
+- SerialNumber
+- Name
+- Location
+- Status
+- FirmwareVersion
+- LastSeenUtc
+
+Arbeitsschritte:
+- Device-Entity anlegen.
+- Status als Enum oder klar validierten Wert modellieren.
+- Pflichtfelder und Längen definieren.
+- Fachliche Entscheidungen im README dokumentieren.
+
+Prüfung:
+- Projekt kompiliert.
+- Modell enthält keine API- oder Datenbanklogik.
+
+Commit:
+feat: add device domain model
+
+Push:
+git push
+
+
+MEILENSTEIN 6 – Entity Framework Core und Datenbank
+===================================================
+
+Ziel:
+SQL Server über Entity Framework Core anbinden.
+
+Arbeitsschritte:
+- EF-Core-Pakete hinzufügen.
+- DbContext anlegen.
+- Connection String konfigurieren.
+- Dependency Injection einrichten.
+- Erste Migration erstellen.
+- Migration gegen den SQL-Server-Container ausführen.
+
+Prüfung:
+- Datenbank wird erfolgreich erstellt.
+- Device-Tabelle ist vorhanden.
+- Daten bleiben nach Container-Neustart erhalten.
+
+Commit:
+feat: add Entity Framework Core persistence
+
+Push:
+git push
+
+
+MEILENSTEIN 7 – DTOs und Mapping
+================================
+
+Ziel:
+API-Verträge von der Datenbank-Entity trennen.
+
+Geplante DTOs:
+- DeviceResponse
+- CreateDeviceRequest
+- UpdateDeviceRequest
+- UpdateDeviceStatusRequest
+
+Arbeitsschritte:
+- Request- und Response-DTOs anlegen.
+- Mapping zwischen Entity und DTO implementieren.
+- Keine Entity direkt als öffentlichen API-Vertrag verwenden.
+
+Prüfung:
+- API-Verträge enthalten nur vorgesehene Felder.
+- Projekt kompiliert.
+
+Commit:
+feat: add device API contracts
+
+Push:
+git push
+
+
+MEILENSTEIN 8 – CRUD-Endpunkte
+==============================
+
+Ziel:
+REST-Endpunkte für die Device-Ressource implementieren.
+
+Endpunkte:
+- GET    /api/devices
+- GET    /api/devices/{id}
+- POST   /api/devices
+- PUT    /api/devices/{id}
+- PATCH  /api/devices/{id}/status
+- DELETE /api/devices/{id}
+
+Erwartete Statuscodes:
+- 200 OK
+- 201 Created
+- 204 No Content
+- 400 Bad Request
+- 404 Not Found
+- 409 Conflict
+
+Prüfung:
+- Alle Endpunkte über Swagger oder eine HTTP-Datei testen.
+- Fehlerfälle ebenfalls prüfen.
+- Daten werden korrekt gespeichert und gelesen.
+
+Commit:
+feat: implement device CRUD endpoints
+
+Push:
+git push
+
+
+MEILENSTEIN 9 – Validierung und Fehlerbehandlung
+================================================
+
+Ziel:
+Ungültige Requests konsistent behandeln.
+
+Arbeitsschritte:
+- Eingabemodelle validieren.
+- Doppelte Seriennummern verhindern.
+- Globale Fehlerbehandlung ergänzen.
+- ProblemDetails als einheitliches Fehlerformat verwenden.
+- Sinnvolle Logmeldungen hinzufügen.
+
+Prüfung:
+- Ungültige Requests liefern 400.
+- Nicht vorhandene Geräte liefern 404.
+- Doppelte Seriennummern liefern 409.
+- Interne Exceptions werden nicht ungefiltert ausgegeben.
+
+Commit:
+feat: add validation and centralized error handling
+
+Push:
+git push
+
+
+MEILENSTEIN 10 – Automatisierte Tests
+=====================================
+
+Ziel:
+Geschäftslogik und HTTP-Endpunkte absichern.
+
+Arbeitsschritte:
+- xUnit-Testprojekt erzeugen.
+- Unit Tests für Mapping und Validierung schreiben.
+- Integrationstests für zentrale Endpunkte ergänzen.
+- Erfolgs- und Fehlerfälle testen.
+
+Prüfung:
+- "dotnet test" ist erfolgreich.
+- Tests sind voneinander unabhängig.
+
+Commit:
+test: add device API test coverage
+
+Push:
+git push
+
+
+MEILENSTEIN 11 – Heartbeat als Systemintegration
+=================================================
+
+Ziel:
+Ein technisches Terminal simuliert regelmäßige Statusmeldungen.
+
+Endpunkt:
+- POST /api/devices/{id}/heartbeat
+
+Beispieldaten:
+- Status
+- FirmwareVersion
+- Temperature
+- TimestampUtc
+
+Arbeitsschritte:
+- Heartbeat-Request definieren.
+- LastSeenUtc aktualisieren.
+- Optional Messdaten separat speichern.
+- Einfachen Terminal-Simulator als Console-Anwendung ergänzen.
+
+Prüfung:
+- Simulator sendet Requests an die API.
+- Device-Status und LastSeenUtc werden aktualisiert.
+- Timeouts und nicht vorhandene Geräte werden behandelt.
+
+Commit:
+feat: add device heartbeat integration
+
+Push:
+git push
+
+
+MEILENSTEIN 12 – Dokumentation und GitHub-Abschluss
+===================================================
+
+Ziel:
+Das Projekt für Recruiter und technische Interviewer verständlich dokumentieren.
+
+README-Inhalte:
+- Projektziel
+- Architekturdiagramm
+- verwendete Technologien
+- Voraussetzungen
+- Start mit Docker Compose
+- API-Endpunkte
+- Beispielrequests
+- Testausführung
+- fachliche Entscheidungen
+- bekannte Einschränkungen
+- mögliche Erweiterungen
+
+Arbeitsschritte:
+- README vervollständigen.
+- Beispielkonfiguration prüfen.
+- Repository auf Geheimnisse und Build-Artefakte kontrollieren.
+- Gesamtes Projekt von einem sauberen Checkout starten.
+
+Prüfung:
+- "docker compose up --build" genügt zum Start.
+- "dotnet test" ist erfolgreich.
+- Alle README-Befehle wurden geprüft.
+
+Commit:
+docs: complete project documentation
+
+Push:
+git push
+
+
+OPTIONALE ERWEITERUNGEN
+=======================
+
+Diese Punkte erst nach Abschluss der Kernmeilensteine bearbeiten:
+
+- Authentifizierung mit JWT
+- Rollen und Berechtigungen
+- Pagination, Filter und Sortierung
+- Health Checks
+- strukturierte Logs
+- einfache HTML-/JavaScript-Oberfläche
+- GitHub Actions für Build und Tests
+- API-Versionierung
+- Retry-Strategien für externe Schnittstellen
+- separates Repository- oder Service-Layer
