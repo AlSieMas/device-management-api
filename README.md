@@ -1,4 +1,3 @@
-@'
 # Device Management API
 
 A containerized ASP.NET Core REST API for managing technical devices and terminals.
@@ -15,5 +14,32 @@ A containerized ASP.NET Core REST API for managing technical devices and termina
 
 ## Project status
 
-The project is currently under development. See `PROJECT_ROADMAP.txt` for the planned milestones.
-'@ | Set-Content -Encoding utf8 README.md
+The project is currently under development. See "PROJECT_ROADMAP.txt" for the planned milestones.
+
+## Domain model
+
+The initial domain model represents technical devices or terminals.
+
+A device contains:
+
+- an internal numeric ID,
+- a unique serial number,
+- a human-readable name,
+- an optional location,
+- an operational status,
+- an optional firmware version,
+- and the UTC timestamp of its latest communication.
+
+The device status is represented by the following values:
+
+- "Unknown"
+- "Offline"
+- "Online"
+- "Maintenance"
+- "Faulted"
+
+"LastSeenUtc" is nullable because a registered device may not have communicated
+with the API yet.
+
+String-length limits are defined in the domain model and will be enforced later
+through API validation and Entity Framework Core configuration.
