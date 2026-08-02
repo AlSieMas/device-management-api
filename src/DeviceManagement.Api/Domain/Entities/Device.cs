@@ -5,8 +5,8 @@ namespace DeviceManagement.Api.Domain.Entities;
 public class Device
 {
     public const int SerialNumberMaxLength = 100;
-    public const int ManeMaxLength = 200;
-    public const int LocaationMaxLength = 200;
+    public const int NameMaxLength = 200;
+    public const int LocationMaxLength = 200;
     public const int FirmwareVersionMaxLength = 50;
 
     public int Id { get; set; }

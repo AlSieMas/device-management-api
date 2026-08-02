@@ -1,6 +1,21 @@
+using DeviceManagement.Api.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
+var connectionString = 
+    builder.Configuration.GetConnectionString("DefaultConnection") 
+    ?? throw new InvalidOperationException(
+        "Connection string 'DefaultConnection' was not found."
+        );
+
 // Add services to the container.
+builder.Services.AddDbContext<DeviceManagementDbContext>(options =>
+    options.UseSqlServer(
+        connectionString,
+        SqlServerOptionsExtension =>
+            SqlServerOptionsExtension.EnableRetryOnFailure()));
+
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

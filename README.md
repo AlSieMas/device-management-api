@@ -43,3 +43,22 @@ with the API yet.
 
 String-length limits are defined in the domain model and will be enforced later
 through API validation and Entity Framework Core configuration.
+
+## Persistence
+
+The application uses Entity Framework Core with Microsoft SQL Server.
+
+The initial database schema contains a `Devices` table with:
+
+- an identity primary key,
+- a unique serial-number index,
+- required name and serial-number columns,
+- optional location and firmware-version columns,
+- a string-based device status,
+- and an optional UTC last-seen timestamp.
+
+Database schema changes are managed through EF Core migrations.
+
+For local command-line development, the database connection string is stored
+using .NET User Secrets. Docker Compose supplies a separate container-internal
+connection string through an environment variable.
